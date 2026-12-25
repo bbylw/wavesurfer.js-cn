@@ -626,7 +626,7 @@
   overflow: hidden;
   background: #e8e1d4;
   color: var(--ink);
-  padding: clamp(56px, 8vw, 108px) 0 22px;
+  padding: clamp(56px, 8vw, 108px) 0 max(22px, calc(env(safe-area-inset-bottom) + 8px));
 }
 
 .footer-top {
