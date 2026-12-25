@@ -1,13 +1,21 @@
 # <img src="https://user-images.githubusercontent.com/381895/226091100-f5567a28-7736-4d37-8f84-e08f297b7e1a.png" alt="logo" height="60" valign="middle" /> wavesurfer.js
 
-[![npm](https://img.shields.io/npm/v/wavesurfer.js)](https://www.npmjs.com/package/wavesurfer.js) [![sponsor](https://img.shields.io/badge/sponsor_us-🤍-%23B14586)](https://github.com/sponsors/katspaugh)
+[![npm](https://img.shields.io/npm/v/wavesurfer.js)](https://www.npmjs.com/package/wavesurfer.js) [![sponsor](https://img.shields.io/badge/sponsor_us-🤍-%23B14586)](https://github.com/sponsors/katspaugh) [![DigitalOcean](https://img.shields.io/badge/-DigitalOcean-555?&logo=DigitalOcean)](https://m.do.co/c/b2fb57f5cf9a)
 
-**Wavesurfer.js** 是一个交互式波形渲染与音频播放库，非常适合用于 Web 应用。它借助现代 Web 技术，提供稳健且视觉体验出色的音频播放功能。
+**Wavesurfer.js** 是一个交互式波形渲染与音频播放库，非常适合用于 Web 应用。它借助现代 Web 技术，提供稳健且视觉体验出色的音频体验。
 
 <img width="626" alt="waveform screenshot" src="https://github.com/katspaugh/wavesurfer.js/assets/381895/05f03bed-800e-4fa1-b09a-82a39a1c62ce">
 
 ---
+
 ### 黄金赞助商 💖 [Closed Caption Creator](https://www.closedcaptioncreator.com) —— 专业字幕编辑器
+
+由 [Neon](https://neon.com) 通过 Neon 开源计划提供支持。
+
+<a href="https://neon.com">
+  <img src="https://raw.githubusercontent.com/katspaugh/wavesurfer.js/main/assets/neon-logo.svg" alt="Neon" width="160" />
+</a>
+
 ---
 
 # 目录
@@ -15,11 +23,12 @@
 1. [快速开始](#快速开始)
 2. [API 参考](#api-参考)
 3. [插件](#插件)
-4. [CSS 样式](#css-样式)
-5. [常见问题](#常见问题)
-6. [开发](#开发)
-7. [测试](#测试)
-8. [反馈](#反馈)
+4. [高级 / 响应式 API](#高级--响应式-api)
+5. [CSS 样式](#css-样式)
+6. [常见问题](#常见问题)
+7. [开发](#开发)
+8. [测试](#测试)
+9. [反馈](#反馈)
 
 ## 快速开始
 
@@ -28,33 +37,38 @@
 ```bash
 npm install --save wavesurfer.js
 ```
+
 ```js
-import WaveSurfer from 'wavesurfer.js'
+import WaveSurfer from 'wavesurfer.js';
 ```
 
 或者，插入一个 UMD 脚本标签，它会将库导出为全局变量 `WaveSurfer`：
+
 ```html
-<script src="https://unpkg.com/wavesurfer.js@7"></script>
+<script src="https://unpkg.com/wavesurfer.js@8"></script>
 ```
 
 创建一个 wavesurfer 实例并传入各种[配置项](https://wavesurfer.xyz/docs/api/options)：
+
 ```js
 const wavesurfer = WaveSurfer.create({
   container: '#waveform',
   waveColor: '#4F4A85',
   progressColor: '#383351',
   url: '/audio.mp3',
-})
+});
 ```
 
 要导入某个插件，例如 [Regions 插件](https://wavesurfer.xyz/examples/?regions.js)：
+
 ```js
-import Regions from 'wavesurfer.js/dist/plugins/regions.esm.js'
+import Regions from 'wavesurfer.js/dist/plugins/regions.esm.js';
 ```
 
 或者以脚本标签的形式引入，它会导出 `WaveSurfer.Regions`：
+
 ```html
-<script src="https://unpkg.com/wavesurfer.js@7/dist/plugins/regions.min.js"></script>
+<script src="https://unpkg.com/wavesurfer.js@8/dist/plugins/regions.min.js"></script>
 ```
 
 TypeScript 类型已包含在包内，因此无需安装 `@types/wavesurfer.js`。
@@ -69,21 +83,56 @@ TypeScript 类型已包含在包内，因此无需安装 `@types/wavesurfer.js`�
 
 完整的自动生成 API 参考位于 [wavesurfer.xyz/docs/api](https://wavesurfer.xyz/docs/api/)：
 
- * [方法](https://wavesurfer.xyz/docs/api/methods)
- * [配置项](https://wavesurfer.xyz/docs/api/options)
- * [事件](https://wavesurfer.xyz/docs/api/events)
+- [方法](https://wavesurfer.xyz/docs/api/methods)
+- [配置项](https://wavesurfer.xyz/docs/api/options)
+- [事件](https://wavesurfer.xyz/docs/api/events)
 
 ## 插件
 
 我们维护了许多官方插件，用于添加各种额外功能：
 
- * [Regions](https://wavesurfer.xyz/examples/?regions.js) —— 用于音频区域的视觉叠加层与标记
- * [Timeline](https://wavesurfer.xyz/examples/?timeline.js) —— 在波形下方显示刻度与时间标签
- * [Minimap](https://wavesurfer.xyz/examples/?minimap.js) —— 一个小型波形，作为主波形的滚动条
- * [Envelope](https://wavesurfer.xyz/examples/?envelope.js) —— 用于添加淡入淡出效果并控制音量的图形界面
- * [Record](https://wavesurfer.xyz/examples/?record.js) —— 从麦克风录制音频并渲染波形
- * [Spectrogram](https://wavesurfer.xyz/examples/?spectrogram.js) —— 音频频谱可视化（由 @akreal 编写）
- * [Hover](https://wavesurfer.xyz/examples/?hover.js) —— 在鼠标悬停波形时显示一条竖线与时间戳
+- [Regions](https://wavesurfer.xyz/examples/?regions.js) —— 用于音频区域的视觉叠加层与标记
+- [Timeline](https://wavesurfer.xyz/examples/?timeline.js) —— 在波形下方显示刻度与时间标签
+- [Minimap](https://wavesurfer.xyz/examples/?minimap.js) —— 一个小型波形，作为主波形的滚动条
+- [Envelope](https://wavesurfer.xyz/examples/?envelope.js) —— 用于添加淡入淡出效果并控制音量的图形界面
+- [Record](https://wavesurfer.xyz/examples/?record.js) —— 从麦克风录制音频并渲染波形
+- [Spectrogram](https://wavesurfer.xyz/examples/?spectrogram.js) —— 音频频谱可视化（由 @akreal 编写）
+- [Hover](https://wavesurfer.xyz/examples/?hover.js) —— 在鼠标悬停波形时显示一条竖线与时间戳
+
+## 高级 / 响应式 API
+
+除了命令式的 `wavesurfer.on(...)` 事件之外，v8 还提供了一套小型响应式接口，供那些希望直接读取状态、而不是自行追踪状态的应用使用：
+
+```js
+const state = wavesurfer.getState();
+
+state.isPlaying.subscribe((playing) => console.log('playing:', playing));
+console.log(state.loadPhase.value); // 'idle' | 'fetching' | 'decoding' | 'ready' | 'error'
+
+const { startTime, endTime } = wavesurfer.getRenderer().getVisibleRange().value;
+```
+
+`getState()` 会返回只读的 [`Signal`](https://wavesurfer.xyz/docs/) 对象（通过 `.value` 读取，通过 `.subscribe(fn)` 监听），覆盖 `currentTime`、`isPlaying`、`volume`、`muted`、`loadPhase` 和 `scrollPosition` 等状态。
+`getRenderer().getVisibleRange()` 是一个派生信号，表示当前视口可见的 `{startTime, endTime}`，适合需要与屏幕内容保持同步的插件（例如自定义的 minimap 或 timeline）。
+
+如果你正在编写插件，`WaveSurfer.definePlugin(name, (ctx, options) => api)` 可以替代继承 `BasePlugin` 的方式：`ctx` 会提供 `{ wavesurfer, scope, state, emit }`，你在 `ctx.scope` 上注册的任何内容（监听器、计时器、子作用域）都会在 `destroy()` 时自动清理，无需手动维护清理数组。
+
+```js
+import WaveSurfer from 'wavesurfer.js';
+
+const MyPlugin = WaveSurfer.definePlugin('MyPlugin', (ctx, options) => {
+  ctx.scope.listen(ctx.wavesurfer.getWrapper(), 'click', () => ctx.emit('my-event'));
+  return { doSomething: () => {} };
+});
+```
+
+[Spectrogram 插件](https://wavesurfer.xyz/examples/?spectrogram.js) 支持 `rendering: 'windowed'` 选项，适用于非常长的音频文件：它只渲染当前可见的时间范围，并移除屏幕外的片段，而不是预先计算整个文件的频率数据。
+
+```js
+SpectrogramPlugin.create({ rendering: 'windowed' /* ...其他选项 */ });
+```
+
+这取代了独立的 `WindowedSpectrogramPlugin`（`spectrogram-windowed.js`）。后者现已弃用，推荐使用上面合并后的选项；它仍可作为一层轻量的向后兼容适配层使用，但新代码应直接使用 `SpectrogramPlugin`。
 
 ## CSS 样式
 
@@ -102,6 +151,31 @@ wavesurfer.js v7 被渲染到 Shadow DOM 树中。这使它内部的 CSS 与网�
 
 你可以在 DOM 检查器中查看哪些元素可以设置样式 —— 它们会带有一个 `part` 属性。
 请参阅[这个示例](https://wavesurfer.xyz/examples/?styling.js) 来体验样式设置。
+
+### Flexbox 容器
+
+如果波形容器是一个 flex 项，请设置 `min-width: 0`，以便它可以收缩到可用宽度。
+这对可滚动的波形尤为重要（例如使用了 `minPxPerSec` 时）：flex 项默认的最小宽度可能会把容器撑到波形的宽度，从而导致反复调整尺寸。
+
+```html
+<div class="waveform-row">
+  <div id="waveform"></div>
+</div>
+```
+
+```css
+.waveform-row {
+  display: flex;
+}
+
+#waveform {
+  flex: 1;
+  min-width: 0;
+}
+```
+
+对于嵌套的 flex 布局，还需要在每个需要收缩的父级 flex 项上设置 `min-width: 0`。
+请把这些样式应用到你的布局元素上，而不是波形 Shadow DOM 的内部部件上。
 
 ## 常见问题
 
@@ -137,17 +211,23 @@ wavesurfer.js v7 被渲染到 Shadow DOM 树中。这使它内部的 CSS 与网�
   一般来说，wavesurfer.js 并不打算成为 Web Audio 一切功能的封装器。它只是一个带波形可视化的播放器。它确实允许通过导出其音频元素，将自己连接到 Web Audio 音频图（参见<a href="https://wavesurfer.xyz/examples/?4436ec40a2ab943243755e659ae32196">此示例</a>），但仅此而已。请不要指望 wavesurfer 能够剪辑、添加音效或以任何方式处理你的音频。
 </details>
 
+<details>
+  <summary>为什么我的波形看起来不对称？</summary>
+  默认情况下，wavesurfer.js 会把立体声音频渲染成一条波形，左声道位于上半部分，右声道位于下半部分。如果你的音频包含硬声像的声音，波形就会显得不对称。
+  要分别渲染每个声道，请使用 <code>splitChannels</code> 选项。
+</details>
+
 ## 开发
 
 要进行开发，请按照以下步骤操作：
 
- 1. 安装开发依赖：
+1.  安装开发依赖：
 
 ```
 yarn
 ```
 
- 2. 以监听模式启动 TypeScript 编译器并启动一个 HTTP 服务器：
+2.  以监听模式启动 TypeScript 编译器并启动一个 HTTP 服务器：
 
 ```
 yarn start
@@ -160,11 +240,13 @@ yarn start
 测试使用 Cypress 框架编写。它们混合了端到端测试与视觉回归测试。
 
 要在本地运行测试套件，首先构建项目：
+
 ```
 yarn build
 ```
 
 然后启动测试：
+
 ```
 yarn cypress
 ```
